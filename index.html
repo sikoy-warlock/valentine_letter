@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Proposal</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+<style>
+
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: "Poppins", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+}
+.heart {
+    position: absolute;
+    color: rgba(255,255,255,0.8);
+    font-size: 20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); opacity:1; }
+    to { transform: translateY(-10vh); opacity:0; }
+}
+
+.card {
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(10px);
+    padding: 45px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    max-width: 420px;
+    transition: 0.5s;
+}
+
+.title {
+    font-size: 32px;
+    color: #ff4d6d;
+    font-weight: 500;
+}
+.bigheart {
+    font-size: 60px;
+    animation: beat 1s infinite;
+}
+@keyframes beat {
+    50% { transform: scale(1.2); }
+}
+button {
+    margin: 10px;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 15px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+#yesBtn {
+    background: #ff4d6d;
+    color: white;
+}
+#yesBtn:hover {
+    transform: scale(1.1);
+}
+#noBtn {
+    background: #ddd;
+    position: relative;
+}
+.letter {
+    max-width: 600px;
+    padding: 60px;
+    background: #fffaf3;
+    border-radius: 20px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+    text-align: center;
+    animation: fadeIn 1.2s ease;
+}
+
+.letter h2 {
+    font-family: "Dancing Script", cursive;
+    font-size: 42px;
+    color: #ff4d6d;
+}
+
+.letter p {
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+@keyframes fadeIn {
+    from { opacity:0; transform: scale(0.9); }
+    to { opacity:1; transform: scale(1); }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="title">Hello, Honoka Kobayashi</div>
+    <div class="bigheart">❤️</div>
+    <p>Will you be my Valentine?</p>
+
+    <button id="yesBtn" onclick="yesClicked()">Yes 💖</button>
+    <button id="noBtn" onmouseover="moveButton()">No 😢</button>
+</div>
+
+<script>
+
+function yesClicked() {
+    document.body.innerHTML = `
+        <div class="letter">
+            <h2>💌 A Letter For You</h2>
+            <p>
+            Dear Honoka Kobayashi,<br><br>
+
+            From the moment you said yes, my heart became the happiest it has ever been.
+            I don't wanna look at anything else now that I saw you. I don't wanna think of anything else now that I thought of you.
+            <br><br>
+            Thank you for making my heart complete.
+            <br><br>
+            Happy Valentine's Day ❤️
+            </p>
+
+            <p style="margin-top:30px; font-family:'Dancing Script', cursive; font-size:28px; color:#ff4d6d;">
+                - Sikoy
+            </p>
+        </div>
+    `;
+}
+
+function moveButton() {
+    let btn = document.getElementById("noBtn");
+    let x = Math.random() * 200 - 100;
+    let y = Math.random() * 200 - 100;
+    btn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 300);
+
+</script>
+
+</body>
+</html>
